@@ -19,14 +19,15 @@
 2. `src/.env` 파일에 자신의 환경에 맞는 값을 채워넣습니다.
 
 **필수 `src/.env` 변수:**
-- `AZURE_AI_PROJECT_CONNECTION_STRING`: Azure AI Project 연결 문자열
-- `AZURE_AI_PROJECT_NAME`: Azure AI Project 이름
-- `AZURE_AI_SERVICE_NAME`: Azure AI Service 이름
-- `AZURE_KEY_VAULT_ENDPOINT`: Key Vault 엔드포인트 (선택 사항)
-- `AZURE_LOCATION`: Azure 리전
-- `AZURE_RESOURCE_GROUP`: 리소스 그룹 이름
-- `AZURE_SUBSCRIPTION_ID`: Azure 구독 ID
-- `AZURE_TENANT_ID`: Azure 테넌트 ID
+    - `AZURE_AI_PROJECT_CONNECTION_STRING`: Azure AI Project 연결 문자열
+    - `AZURE_AI_PROJECT_NAME`: Azure AI Project 이름
+    - `AZURE_AI_SERVICE_NAME`: Azure AI Service 이름
+    - `AZURE_MODEL_DEPLOYMENT_NAME`: Azure OpenAI 모델 배포 이름 (예: gpt-35-turbo, gpt-4 등)
+    - `AZURE_KEY_VAULT_ENDPOINT`: Key Vault 엔드포인트 (선택 사항)
+    - `AZURE_LOCATION`: Azure 리전
+    - `AZURE_RESOURCE_GROUP`: 리소스 그룹 이름
+    - `AZURE_SUBSCRIPTION_ID`: Azure 구독 ID
+    - `AZURE_TENANT_ID`: Azure 테넌트 ID
 
 ## 실행 방법
 
@@ -34,17 +35,18 @@
     `src` 폴더로 이동하여 가상 환경을 생성하고 활성화한 후, Azure에 로그인하고 필요한 패키지를 설치합니다.
 
     ```pwsh
+
     cd src
+    
+    # Azure 로그인 (Local Auth)
+    azd auth login --use-device-code
+        
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1  # Windows
-    # source .venv/bin/activate   # Mac/Linux
 
     # 패키지 설치
     pip install agent-framework --pre azure-identity python-dotenv azure-ai-projects azure-monitor-opentelemetry azure-search-documents azure-storage-blob openai ipykernel 
     
-    # Azure 로그인 (Local Auth)
-    azd auth login --use-device-code
-
     ```
 
 2.  **노트북 실행**:

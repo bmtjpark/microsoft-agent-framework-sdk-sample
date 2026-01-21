@@ -15,14 +15,18 @@
 
 이 프로젝트는 이미 배포된 Azure 리소스를 사용합니다. `src/.env` 파일에 필요한 환경 변수가 설정되어 있어야 합니다.
 
+1. `src/.env.sample` 파일을 복사하여 `src/.env`로 이름을 변경합니다.
+2. `src/.env` 파일에 자신의 환경에 맞는 값을 채워넣습니다.
+
 **필수 `src/.env` 변수:**
-- `AZURE_AI_SERVICE_NAME` 또는 `AZURE_OPENAI_ENDPOINT`: Azure OpenAI 서비스 이름 또는 엔드포인트 URL
-- `AZURE_OPENAI_DEPLOYMENT_NAME`: (선택 사항) 모델 배포 이름 (기본값: `gpt-4o-mini`)
-- `AZURE_AI_PROJECT_CONNECTION_STRING`: (선택 사항) Azure AI Project 연결 문자열 (Telemetry 연결용)
-- `AZURE_SEARCH_ENDPOINT`: (선택 사항) Azure AI Search 엔드포인트 (Vector Store/검색 연동용)
-- `AZURE_TENANT_ID`: Azure 테넌트 ID
-- `AZURE_SUBSCRIPTION_ID`: Azure 구독 ID
+- `AZURE_AI_PROJECT_CONNECTION_STRING`: Azure AI Project 연결 문자열
+- `AZURE_AI_PROJECT_NAME`: Azure AI Project 이름
+- `AZURE_AI_SERVICE_NAME`: Azure AI Service 이름
+- `AZURE_KEY_VAULT_ENDPOINT`: Key Vault 엔드포인트 (선택 사항)
+- `AZURE_LOCATION`: Azure 리전
 - `AZURE_RESOURCE_GROUP`: 리소스 그룹 이름
+- `AZURE_SUBSCRIPTION_ID`: Azure 구독 ID
+- `AZURE_TENANT_ID`: Azure 테넌트 ID
 
 ## 실행 방법
 
@@ -47,6 +51,12 @@
     - VS Code에서 `src/microsoft-agent-framework.ipynb` 파일을 엽니다.
     - **커널 선택 (Select Kernel)**을 클릭하고, 위에서 생성한 `.venv` (Python 환경)를 선택합니다.
     - 노트북의 셀을 순차적으로 실행하여 SDK 기능을 테스트합니다.
+
+3.  **주요 실행 시나리오**:
+    노트북에는 다음과 같은 주요 기능 테스트가 포함되어 있습니다.
+    - **Azure OpenAI 클라이언트 설정**: `.env` 정보를 바탕으로 클라이언트 초기화.
+    - **AI Project Telemetry 설정**: `azure-monitor-opentelemetry`를 사용한 추적 활성화.
+    - **Agent 생성 및 실행**: Microsoft Agent Framework를 사용한 기본 에이전트 구동 및 응답 확인.
 
 ## 테스트 시나리오 (Notebook 예제)
 
